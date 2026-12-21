@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ShieldCheck, Stethoscope, ClipboardList, FlaskConical, Pill, Receipt, HeartPulse, UserCog, Users, Crown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +33,40 @@ function OtpStep({ otp, onDone }) {
   );
 }
 
+function FounderSetupStep({ onDone }) {
+  const [f, setF] = useState({ name: "TAQVION Founder", email: "", password: "", confirm: "" });
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const submit = async (e) => {
+    e.preventDefault();
+    if (f.password.length < 8) return setErr("Password must be at least 8 characters");
+    if (f.password !== f.confirm) return setErr("Passwords do not match");
+    setBusy(true); setErr("");
+    try {
+      await api.post("/auth/founder-setup", { name: f.name, email: f.email, password: f.password });
+      await onDone();
+    } catch (x) {
+      setErr(errMsg(x));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form onSubmit={submit} className="space-y-4" data-testid="founder-setup-form">
+      <p className="text-sm text-[#475569] bg-[#E8F8FC] border border-[#12D9FF]/40 rounded-lg px-3 py-2">
+        First-time setup: create the platform Founder account. This form locks permanently after saving.
+      </p>
+      <Field label="Founder name" req><input className="tq-input" value={f.name} onChange={set("name")} required data-testid="founder-setup-name" /></Field>
+      <Field label="Founder email" req><input type="email" className="tq-input" value={f.email} onChange={set("email")} required data-testid="founder-setup-email" /></Field>
+      <Field label="New password (min 8 characters)" req><input type="password" className="tq-input" value={f.password} onChange={set("password")} minLength={8} required data-testid="founder-setup-password" /></Field>
+      <Field label="Confirm password" req><input type="password" className="tq-input" value={f.confirm} onChange={set("confirm")} minLength={8} required data-testid="founder-setup-confirm" /></Field>
+      {err && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2" data-testid="login-error">{err}</p>}
+      <Button className="w-full h-11" disabled={busy} data-testid="founder-setup-submit">{busy && <Loader2 className="animate-spin" size={16} />} Create founder account & sign in</Button>
+    </form>
+  );
+}
+
 export default function Login() {
   const [mode, setMode] = useState("staff");
   const [role, setRole] = useState("admin");
@@ -40,9 +74,19 @@ export default function Login() {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [otp, setOtp] = useState(null);
+  const [needsFounderSetup, setNeedsFounderSetup] = useState(false);
   const { load } = useAuth();
   const nav = useNavigate();
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  useEffect(() => {
+    if (mode !== "founder") return;
+    let active = true;
+    api.get("/auth/founder-status")
+      .then((r) => { if (active) setNeedsFounderSetup(Boolean(r.data?.needs_setup)); })
+      .catch(() => { if (active) setNeedsFounderSetup(false); });
+    return () => { active = false; };
+  }, [mode]);
 
   const done = async () => {
     await load();
@@ -85,7 +129,9 @@ export default function Login() {
               </button>
             ))}
           </div>
-          {otp ? <OtpStep otp={otp} onDone={done} /> : (
+          {otp ? <OtpStep otp={otp} onDone={done} /> : mode === "founder" && needsFounderSetup ? (
+            <FounderSetupStep onDone={async () => { setNeedsFounderSetup(false); await done(); }} />
+          ) : (
             <form onSubmit={submit} className="space-y-4" data-testid="login-form">
               {mode === "staff" && (
                 <div className="grid grid-cols-4 gap-2" data-testid="role-selector">

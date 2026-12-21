@@ -103,6 +103,61 @@ async function finishLogin(req, res, user) {
   return { user: clean(user) };
 }
 
+function hasEnvFounder() {
+  return Boolean((process.env.FOUNDER_EMAIL || "").trim() && (process.env.FOUNDER_PASSWORD || "").trim());
+}
+
+router.get("/founder-status", asyncHandler(async (_req, res) => {
+  if (hasEnvFounder()) return res.json({ needs_setup: false });
+  const count = await db.users.countDocuments({ role: "founder" });
+  return res.json({ needs_setup: count === 0 });
+}));
+
+router.post("/founder-setup", asyncHandler(async (req, res) => {
+  if (hasEnvFounder()) {
+    throw new HttpError(403, "Founder account is managed by environment variables");
+  }
+  const existingCount = await db.users.countDocuments({ role: "founder" });
+  if (existingCount > 0) {
+    throw new HttpError(403, "Founder account has already been configured");
+  }
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  const name = String(req.body?.name || "TAQVION Founder").trim().slice(0, 100) || "TAQVION Founder";
+  const password = String(req.body?.password || "");
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new HttpError(400, "Enter a valid founder email address");
+  }
+  if (password.length < 8) {
+    throw new HttpError(400, "Password must be at least 8 characters");
+  }
+  if (globalThis.__tqFounderClaiming) {
+    throw new HttpError(409, "Founder setup is already in progress");
+  }
+  globalThis.__tqFounderClaiming = true;
+  try {
+    const doubleCheck = await db.users.countDocuments({ role: "founder" });
+    if (doubleCheck > 0) {
+      throw new HttpError(403, "Founder account has already been configured");
+    }
+    const user = {
+      id: newId(),
+      tenant_id: null,
+      email,
+      name,
+      role: "founder",
+      password_hash: hashPw(password),
+      active: true,
+      mfa_enabled: false,
+      session_version: 0,
+      created_at: iso(),
+    };
+    await db.users.insertOne(user);
+    return res.json(await finishLogin(req, res, user));
+  } finally {
+    globalThis.__tqFounderClaiming = false;
+  }
+}));
+
 router.post("/login", asyncHandler(async (req, res) => {
   const email = String(req.body?.email || "").trim().toLowerCase();
   const code = String(req.body?.hospital_code || "").trim().toUpperCase();
