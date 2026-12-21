@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #0b1b3a;
+    background: #f5f9fc;
+}
+
+.font-mono, code {
+    font-family: "JetBrains Mono", Menlo, monospace;
+}
+
+.lang-hi { font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif; }
+.lang-gu { font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif; }
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 220 68% 14%;
+        --card: 0 0% 100%;
+        --card-foreground: 220 68% 14%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 220 68% 14%;
+        --primary: 220 68% 14%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 195 70% 95%;
+        --secondary-foreground: 220 68% 14%;
+        --muted: 206 50% 97%;
+        --muted-foreground: 215 19% 35%;
+        --accent: 193 76% 95%;
+        --accent-foreground: 220 68% 14%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 214 32% 91%;
+        --input: 214 32% 88%;
+        --ring: 190 100% 54%;
+        --radius: 0.7rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+}
+
+@layer components {
+.tq-table { @apply w-full text-left text-sm; }
+.tq-table th { @apply bg-[#F8FAFC] text-[#0B1B3A] font-semibold py-3 px-4 whitespace-nowrap text-xs uppercase tracking-wide; }
+.tq-table td { @apply py-3 px-4 border-b border-[#F1F5F9] align-top; }
+.tq-table tbody tr:hover { @apply bg-[#F8FAFC]; }
+.tq-input { @apply w-full h-10 rounded-lg border border-[#DCE3EC] bg-white px-3 text-sm outline-none transition-colors focus:border-[#12D9FF] focus:ring-2 focus:ring-[#12D9FF]/25; }
+textarea.tq-input { @apply h-auto py-2 min-h-[72px]; }
+.tq-card { @apply bg-white border border-[#E2E8F0] rounded-xl shadow-sm; }
+}
+.tq-fade { animation: tqfade .35s ease both; }
+@keyframes tqfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media print {
+    body * { visibility: hidden; }
+    .print-area, .print-area * { visibility: visible; }
+    .print-area { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; border: none !important; }
+    .no-print { display: none !important; }
+    @page { size: A4; margin: 12mm; }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] { display: contents !important; }
+}

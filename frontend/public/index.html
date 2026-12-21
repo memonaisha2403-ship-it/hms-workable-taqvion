@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="referrer" content="no-referrer" />
+        <meta name="theme-color" content="#0B1B3A" />
+        <meta name="description" content="TAQVION HMS - multi-hospital management platform" />
+        <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+        <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
+        <link rel="apple-touch-icon" href="%PUBLIC_URL%/icons/icon-180.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="TAQVION HMS" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari&family=Noto+Sans+Gujarati&display=swap" rel="stylesheet" />
+        <title>TAQVION HMS</title>
+        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        <script>
+            window.addEventListener("beforeinstallprompt", function (e) {
+                e.preventDefault();
+                window.__tqInstallPrompt = e;
+                window.dispatchEvent(new Event("tq-installable"));
+            });
+            window.addEventListener("appinstalled", function () {
+                window.__tqInstallPrompt = null;
+                window.dispatchEvent(new Event("tq-installed"));
+            });
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", function () {
+                    navigator.serviceWorker.register("/service-worker.js").then(function (reg) {
+                        reg.addEventListener("updatefound", function () {
+                            var w = reg.installing;
+                            w && w.addEventListener("statechange", function () {
+                                if (w.state === "installed" && navigator.serviceWorker.controller) window.dispatchEvent(new Event("tq-sw-update"));
+                            });
+                        });
+                    }).catch(function (error) { console.error("Service worker registration failed", error); });
+                });
+            }
+        </script>
+    </body>
+</html>

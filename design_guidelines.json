@@ -1,0 +1,81 @@
+{
+  "theme": "Light theme with crisp white backgrounds (#FFFFFF), pale blue-gray surface canvas (#F5F9FC), ultra-pale cyan active cards (#E8F8FC), clinical navy typography (#0B1B3A), and vivid cyan highlight accents (#12D9FF)",
+  "color_palette": {
+    "background": "#FFFFFF",
+    "surface": "#F5F9FC",
+    "surface_tint": "#E8F8FC",
+    "surface_border": "#E2E8F0",
+    "text_primary": "#0B1B3A",
+    "text_secondary": "#475569",
+    "text_muted": "#94A3B8",
+    "brand_cyan": "#12D9FF",
+    "brand_cyan_hover": "#00C2E8",
+    "brand_navy": "#0B1B3A",
+    "brand_navy_light": "#152E5A",
+    "status_success": "#10B981",
+    "status_warning": "#F59E0B",
+    "status_danger": "#EF4444",
+    "status_info": "#0284C7"
+  },
+  "typography": {
+    "heading_font": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+    "body_font": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono_font": "JetBrains Mono, Menlo, monospace",
+    "scale": {
+      "h1": "text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1B3A]",
+      "h2": "text-xl sm:text-2xl font-semibold tracking-tight text-[#0B1B3A]",
+      "h3": "text-lg sm:text-xl font-semibold text-[#0B1B3A]",
+      "h4": "text-base font-semibold text-[#0B1B3A]",
+      "body": "text-sm text-[#475569] leading-relaxed",
+      "caption": "text-xs font-medium text-[#94A3B8] tracking-wider uppercase"
+    }
+  },
+  "logo_spec": {
+    "description": "TAQVION HMS official mark: A solid navy square (#0B1B3A) with crisp white 'T' and vibrant cyan 'Q' (#12D9FF). Must never be altered or replaced.",
+    "code_pattern": "<div className='w-9 h-9 rounded-lg bg-[#0B1B3A] flex items-center justify-center font-bold text-lg select-none shadow-sm'><span className='text-white'>T</span><span className='text-[#12D9FF] -ml-0.5'>Q</span></div>"
+  },
+  "layout_rules": {
+    "shell": "h-screen w-screen flex overflow-hidden bg-[#F5F9FC]",
+    "sidebar": "w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between shrink-0 shadow-sm z-30 hidden md:flex",
+    "top_header": "h-16 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-6 flex items-center justify-between sticky top-0 z-20",
+    "main_content": "flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 bg-[#F5F9FC]",
+    "mobile_nav": "md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-[#E2E8F0] px-4 flex items-center justify-around z-40 shadow-lg",
+    "card_style": "bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-sm hover:border-[#12D9FF]/40 transition-colors duration-200"
+  },
+  "component_styling": {
+    "primary_button": "bg-[#0B1B3A] text-white hover:bg-[#152E5A] active:scale-[0.99] font-medium text-sm px-4 py-2.5 rounded-lg shadow-sm border border-[#0B1B3A] transition-all duration-150 inline-flex items-center gap-2",
+    "accent_button": "bg-[#12D9FF] text-[#0B1B3A] hover:bg-[#00C2E8] active:scale-[0.99] font-semibold text-sm px-4 py-2.5 rounded-lg shadow-sm transition-all duration-150 inline-flex items-center gap-2",
+    "outline_button": "bg-white text-[#0B1B3A] border border-[#E2E8F0] hover:bg-[#F5F9FC] hover:text-[#0B1B3A] text-sm px-4 py-2.5 rounded-lg font-medium transition-colors inline-flex items-center gap-2",
+    "badge_cyan": "bg-[#E8F8FC] text-[#007A99] border border-[#BCEBF7] px-2.5 py-0.5 rounded-full text-xs font-semibold",
+    "badge_navy": "bg-[#0B1B3A]/10 text-[#0B1B3A] px-2.5 py-0.5 rounded-full text-xs font-semibold",
+    "table_style": "w-full text-left border-collapse text-sm [&_th]:bg-[#F8FAFC] [&_th]:text-[#0B1B3A] [&_th]:font-semibold [&_th]:py-3.5 [&_th]:px-4 [&_td]:py-3.5 [&_td]:px-4 [&_tr]:border-b [&_tr]:border-[#F1F5F9] [&_tbody_tr:hover]:bg-[#F8FAFC]"
+  },
+  "a4_prescription_print_layout": {
+    "container": "max-w-[794px] min-h-[1123px] mx-auto bg-white p-10 border border-[#E2E8F0] shadow-md print:shadow-none print:border-none print:p-8 font-sans",
+    "header": "flex justify-between items-start border-b-2 border-[#0B1B3A] pb-4 mb-6",
+    "rx_symbol": "text-3xl font-serif font-black text-[#0B1B3A] select-none",
+    "footer": "border-t border-[#E2E8F0] pt-4 mt-auto flex justify-between items-end text-xs text-[#94A3B8]"
+  },
+  "roles_and_tenants": [
+    { "role": "founder", "label": "Founder / Super Admin", "description": "Manage multi-tenant hospitals, SaaS subscriptions & global metrics" },
+    { "role": "admin", "label": "Hospital Admin", "description": "Staff roster, department configs, occupancy, billing & revenue" },
+    { "role": "doctor", "label": "Doctor / Specialist", "description": "OPD token queue, patient consultation, Rx pad, lab orders" },
+    { "role": "reception", "label": "Front Desk / Reception", "description": "Patient quick-register, walk-in token issuance, doctor slots" },
+    { "role": "lab", "label": "Diagnostic Lab", "description": "Sample collection, test parameters, result entry, report dispatch" },
+    { "role": "pharmacy", "label": "Pharmacy / Dispenser", "description": "Rx fulfillment, stock inventory, barcode search, POS bill" },
+    { "role": "billing", "label": "Billing & TPA", "description": "Insurance claims, multi-item discharge invoice, payment gateways" },
+    { "role": "nurse", "label": "Nurse / Vitals Station", "description": "Triage vitals (BP, SpO2, Pulse, Temp), bed status, doctor handover" }
+  ],
+  "image_urls": {
+    "doctor_consulting": "https://images.pexels.com/photos/32115905/pexels-photo-32115905.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "hospital_ward": "https://images.pexels.com/photos/5827294/pexels-photo-5827294.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "clinic_examination": "https://images.pexels.com/photos/7789616/pexels-photo-7789616.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "general_ui_ux_guidelines": [
+    "Strictly avoid dark-only themes, neon gradients, cartoon emojis, or purples. Stay in crisp white, pale cyan, and deep navy.",
+    "Never make header or popover backgrounds fully transparent; always use high opacity solid/glassmorphism (bg-white/95 backdrop-blur-md).",
+    "Every key interactive element, tab, input, button, and table row must have clear role-based kebab-case data-testid attributes.",
+    "Preserve the authentic TAQVION logo (Navy square with white T and cyan Q) across all viewports.",
+    "A4 prescription view must have dedicated Print button that activates clean window.print() CSS styles."
+  ]
+}
